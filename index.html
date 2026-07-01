@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Technology Learning Plan Prompt Builder</title>
+  <meta name="description" content="An interactive tool for graduate-level emeritus students to build customized prompts for tech learning plans using AI.">
+  
+  <!-- Typography Fonts from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ==========================================
+       DESIGN SYSTEM: WARM PAPER THEME
+       ========================================== */
+    :root {
+      /* Colors from course STYLE_GUIDE.md */
+      --bg-page: #faf8f3;
+      --bg-surface: #ffffff;
+      --bg-warm-panel: #f2eee5;
+      --text-dark: #222222;
+      --text-muted: #4a4a4a;
+      
+      --soft-teal: #e4f0f5;
+      --teal-accent: #0a4f70;
+      --teal-hover: #083c56;
+      
+      --soft-yellow: #fff4cc;
+      --yellow-accent: #7a5600;
+      
+      --soft-red: #fbe9e9;
+      --red-accent: #8f2f2f;
+      
+      --soft-purple: #f1ecfa;
+      --purple-accent: #5e3e8c;
+      
+      --soft-green: #eaf4ea;
+      --green-accent: #2e6a3a;
+      
+      /* Accessibility Focus styling */
+      --focus-ring: 3px solid var(--teal-accent);
+      --focus-offset: 2px;
+      
+      /* Layout & Shadows */
+      --radius: 8px;
+      --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 4px 10px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.02);
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Reset and Base Styles */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-dark);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 1.05rem; /* Legible default size */
+      line-height: 1.5;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Accessibility Skip Link */
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: var(--teal-accent);
+      color: #ffffff;
+      padding: 8px;
+      z-index: 100;
+      transition: top 0.2s;
+    }
+    .skip-link:focus {
+      top: 0;
+      outline: var(--focus-ring);
+      outline-offset: var(--focus-offset);
+    }
+
+    /* Headings */
+    h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-top: 0;
+      margin-bottom: 0.4rem;
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-top: 0;
+      margin-bottom: 0.8rem;
+      line-height: 1.25;
+    }
+    
+    /* Header & Intro Section */
+    .header-banner {
+      border-bottom: 4px solid var(--teal-accent);
+      background-color: var(--bg-surface);
+      padding: 1.5rem 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .subtitle {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 800px;
+      margin: 0 auto 1rem auto;
+      font-weight: 500;
+    }
+
+    /* Styled Callouts matching STYLE_GUIDE.md */
+    .callout {
+      border: 2px solid var(--border-color);
+      border-left: 8px solid var(--border-color);
+      padding: 1rem;
+      margin: 1rem 0;
+      background-color: var(--bg-color);
+      color: var(--text-dark);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+    .callout p {
+      margin: 0;
+    }
+    .callout-note {
+      --border-color: var(--yellow-accent);
+      --bg-color: var(--soft-yellow);
+    }
+    .callout-next {
+      --border-color: var(--purple-accent);
+      --bg-color: var(--soft-purple);
+    }
+    .callout-info {
+      --border-color: var(--green-accent);
+      --bg-color: var(--soft-green);
+    }
+    .callout-teal {
+      --border-color: var(--teal-accent);
+      --bg-color: var(--soft-teal);
+    }
+
+    /* Layout Columns */
+    .app-layout {
+      max-width: 1200px;
+      margin: 1.5rem auto;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .app-layout {
+        grid-template-columns: 1fr;
+        margin: 1rem auto;
+      }
+    }
+
+    /* Cards */
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--bg-warm-panel);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-md);
+    }
+    
+    .card-header-underlined {
+      color: var(--text-dark);
+      border-bottom: 3px solid var(--teal-accent);
+      padding-bottom: 0.4rem;
+      margin-top: 0;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Wizard Progress Bar */
+    .progress-container {
+      margin-bottom: 1.5rem;
+    }
+
+    .progress-bar-bg {
+      background-color: var(--bg-warm-panel);
+      height: 6px;
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 0.4rem;
+    }
+
+    .progress-bar-fill {
+      background-color: var(--teal-accent);
+      height: 100%;
+      width: 20%;
+      transition: var(--transition);
+    }
+
+    .progress-text {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--teal-accent);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Step Transition Styling */
+    .step-panel {
+      display: none;
+    }
+    .step-panel.active {
+      display: block;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Form Fields and Controls */
+    fieldset {
+      border: none;
+      padding: 0;
+      margin: 0 0 1.25rem 0;
+    }
+
+    legend {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text-dark);
+      margin-bottom: 0.75rem;
+      padding: 0;
+    }
+
+    /* Selection Options Grid - 2 Column layout on larger screens */
+    .selection-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .selection-group.grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+      }
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      background-color: var(--bg-page);
+      border: 1px solid var(--bg-warm-panel);
+      border-radius: var(--radius);
+      padding: 0.75rem;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .option-label:hover {
+      background-color: var(--soft-teal);
+      border-color: var(--teal-accent);
+    }
+
+    .option-input {
+      margin-top: 0.2rem;
+      margin-right: 0.75rem;
+      width: 1.1rem;
+      height: 1.1rem;
+      accent-color: var(--teal-accent);
+      flex-shrink: 0;
+    }
+
+    /* Custom high contrast focus outline when tab navigating */
+    .option-input:focus-visible,
+    select:focus-visible,
+    input[type="text"]:focus-visible,
+    textarea:focus-visible,
+    button:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: var(--focus-offset);
+    }
+
+    .option-details {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .option-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-dark);
+      margin-bottom: 0.1rem;
+    }
+
+    .option-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* Label text for general inputs */
+    .field-label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      color: var(--text-dark);
+    }
+
+    .input-text, .input-select, .input-textarea {
+      width: 100%;
+      padding: 0.6rem;
+      border: 1px solid var(--text-muted);
+      border-radius: var(--radius);
+      background-color: var(--bg-surface);
+      color: var(--text-dark);
+      font-family: inherit;
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    .input-text:hover, .input-select:hover, .input-textarea:hover {
+      border-color: var(--teal-accent);
+    }
+
+    .input-text:focus, .input-select:focus, .input-textarea:focus {
+      border-color: var(--teal-accent);
+      outline: none;
+      box-shadow: 0 0 0 3px var(--soft-teal);
+    }
+
+    .field-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .field-help {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .conditional-section {
+      display: none;
+      margin-top: 0.75rem;
+      padding: 1rem;
+      background-color: var(--bg-warm-panel);
+      border-radius: var(--radius);
+      border-left: 4px solid var(--teal-accent);
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    .conditional-section.show {
+      display: block;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 1.5rem;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 0.6rem 1.25rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+      min-height: 44px; /* Accessible touch target */
+      border: 2px solid transparent;
+    }
+
+    .btn-primary {
+      background-color: var(--teal-accent);
+      color: #ffffff;
+      border-color: var(--teal-accent);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--teal-hover);
+      border-color: var(--teal-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--teal-accent);
+      border-color: var(--teal-accent);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--soft-teal);
+    }
+
+    .btn-danger {
+      background-color: var(--bg-surface);
+      color: var(--red-accent);
+      border-color: var(--red-accent);
+    }
+    .btn-danger:hover {
+      background-color: var(--soft-red);
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      border-color: var(--text-muted) !important;
+      color: var(--text-muted) !important;
+      background-color: var(--bg-warm-panel) !important;
+    }
+
+    /* Live Output Box & Preview Panel */
+    .preview-panel {
+      position: sticky;
+      top: 1.5rem;
+      background-color: var(--soft-teal);
+      border: 2px solid var(--teal-accent);
+      border-left: 8px solid var(--teal-accent);
+      padding: 1.25rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      color: var(--text-dark);
+    }
+
+    .preview-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      border-bottom: 2px solid rgba(10, 79, 112, 0.15);
+      padding-bottom: 0.4rem;
+    }
+    
+    .preview-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--teal-accent);
+      margin: 0;
+    }
+
+    .live-prompt-box {
+      width: 100%;
+      height: 320px; /* Reduced from 420px */
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      padding: 0.75rem;
+      border: 1px solid rgba(10, 79, 112, 0.3);
+      border-radius: 4px;
+      background-color: #ffffff;
+      color: var(--text-dark);
+      resize: none;
+    }
+
+    .preview-badge {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      background-color: var(--teal-accent);
+      color: #ffffff;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .preview-btn-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+
+    /* Utility Screen Reader Announcement Area */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Validation styles */
+    .validation-alert {
+      display: none;
+      margin-bottom: 1rem;
+      padding: 0.6rem 1rem;
+      background-color: var(--soft-red);
+      border: 1px solid var(--red-accent);
+      border-left: 5px solid var(--red-accent);
+      color: var(--text-dark);
+      border-radius: var(--radius);
+      font-size: 0.9rem;
+    }
+
+    /* Footer styling */
+    .footer {
+      background-color: var(--bg-warm-panel);
+      border-top: 1px solid rgba(0, 0, 0, 0.05);
+      padding: 1.5rem 1.5rem;
+      margin-top: 3rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .footer a {
+      color: var(--teal-accent);
+      text-decoration: underline;
+      font-weight: 600;
+    }
+
+    .footer a:hover {
+      color: var(--teal-hover);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Screen reader skip link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Header Banner -->
+  <header class="header-banner">
+    <div class="header-container">
+      <h1>Personal Technology Learning Plan Prompt Builder</h1>
+      <p class="subtitle">An interactive guide for emeritus scholars to build highly customized prompts that transform Generative AI into a patient, personalized digital learning mentor.</p>
+      
+      <div role="region" aria-label="Learning Philosophy" class="callout callout-info" style="max-width: 800px; margin: 1rem auto 0 auto; text-align: left; padding: 0.75rem 1rem;">
+        <p style="margin-bottom: 0.25rem;"><strong>A Scholar's Growth Mindset:</strong></p>
+        <p style="font-size: 0.95rem;">Acquiring technical fluency is an intellectual journey that builds on your existing analytical skills. Every new tool is simply a new framework to explore. If a concept feels unfamiliar, it is not a barrier—it is simply the next step in your inquiry. The prompt you build here will instruct the AI to respect your academic background, structure lessons according to your learning style, and guide you with patience and clarity.</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main App Content -->
+  <main id="main-content" class="app-layout">
+    
+    <!-- Screen Reader announcements -->
+    <div id="aria-announce" class="sr-only" aria-live="polite"></div>
+
+    <!-- Column 1: Step-by-Step Form -->
+    <section class="card" aria-label="Prompt builder wizard steps">
+      
+      <!-- Progress Bar Indicator -->
+      <div class="progress-container">
+        <div class="progress-bar-bg">
+          <div id="progress-bar" class="progress-bar-fill" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" style="width: 20%;"></div>
+        </div>
+        <div class="progress-text">
+          <span id="progress-step-text">Step 1 of 5: Select Topic</span>
+          <span id="progress-percentage-text">20% Complete</span>
+        </div>
+      </div>
+
+      <form id="wizard-form" onsubmit="event.preventDefault();">
+        
+        <!-- Validation Error Message Alert -->
+        <div id="validation-error" class="validation-alert" role="alert">
+          <strong>Please address the following requirements:</strong>
+          <span id="validation-msg">Please select an option before moving forward.</span>
+        </div>
+
+        <!-- ==========================================
+             STEP 1: TOPIC SELECTION
+             ========================================== -->
+        <div id="step-panel-1" class="step-panel active" aria-labelledby="step-title-1">
+          <h2 id="step-title-1" class="card-header-underlined" tabindex="-1">Step 1: Choose Your Technology Focus</h2>
+          
+          <fieldset>
+            <legend>What digital technology, tool, or domain would you like to explore?</legend>
+            <div class="selection-group grid-2">
+              
+              <label class="option-label">
+                <input type="radio" name="topic" value="ai_research" class="option-input" checked onclick="toggleOtherInput(false)">
+                <span class="option-details">
+                  <span class="option-title">Generative AI in Research</span>
+                  <span class="option-desc">Using tools (Gemini, Claude, ChatGPT) for summarizing texts, drafting material, or acting as a dialog partner.</span>
+                </span>
+              </label>
+
+              <label class="option-label">
+                <input type="radio" name="topic" value="digital_archiving" class="option-input" onclick="toggleOtherInput(false)">
+                <span class="option-details">
+                  <span class="option-title">Digital Archiving &amp; Preservation</span>
+                  <span class="option-desc">Cataloging, digitizing, and organizing decades of personal writings, research notes, photos, or physical slides.</span>
+                </span>
+              </label>
+
+              <label class="option-label">
+                <input type="radio" name="topic" value="publishing" class="option-input" onclick="toggleOtherInput(false)">
+                <span class="option-details">
+                  <span class="option-title">Self-Publishing &amp; Newsletters</span>
+                  <span class="option-desc">Creating and formatting digital publications on platforms like Substack, Medium, or WordPress to share monographs.</span>
+                </span>
+              </label>
+
+              <label class="option-label">
+                <input type="radio" name="topic" value="collaboration" class="option-input" onclick="toggleOtherInput(false)">
+                <span class="option-details">
+                  <span class="option-title">Presentations &amp; Collaboration</span>
+                  <span class="option-desc">Mastering presentation design, recording digital lectures, and collaborating via Google Workspace, Zoom, or Slack.</span>
+                </span>
+              </label>
+
+              <label class="option-label">
+                <input type="radio" name="topic" value="data_analysis" class="option-input" onclick="toggleOtherInput(false)">
+                <span class="option-details">
+                  <span class="option-title">Data Visualization &amp; Sheets</span>
+                  <span class="option-desc">Using software like Excel or Google Sheets to organize complex datasets, apply formulas, and construct clear charts.</span>
+                </span>
+              </label>
+
+              <label class="option-label">
+                <input type="radio" name="topic" value="other" class="option-input" id="topic-other-radio" onclick="toggleOtherInput(true)">
+                <span class="option-details">
+                  <span class="option-title">Other Subject / Custom Focus</span>
+                  <span class="option-desc">Propose a specific software application or technological concept that you wish to learn.</span>
+                </span>
+              </label>
+
+            </div>
+          </fieldset>
+
+          <!-- Conditional text input for Other -->
+          <div id="conditional-topic-container" class="conditional-section">
+            <div class="field-group">
+              <label for="custom-topic" class="field-label">Specify your custom technological topic:</label>
+              <input type="text" id="custom-topic" class="input-text" placeholder="e.g., Learning LaTeX for typesetting mathematics, managing files in iCloud, etc." aria-describedby="custom-topic-help" oninput="updatePrompt()">
+              <span id="custom-topic-help" class="field-help">Be as specific as possible about the software or topic you wish to master.</span>
+            </div>
+          </div>
+
+          <div role="region" aria-label="Step 1 Growth Mindset Insight" class="callout callout-info" style="padding: 0.75rem 1rem; margin: 1rem 0;">
+            <p style="font-size: 0.95rem;"><strong>Growth Insight:</strong> Starting a new topic is an exercise in expansion. Rather than worrying about mastering everything at once, focus on a single technology that will immediately enrich your personal or scholarly pursuits.</p>
+          </div>
+
+          <div class="btn-row">
+            <div></div> <!-- Spacer -->
+            <button type="button" class="btn btn-primary" onclick="nextStep(2)">Next: Tech Context &amp; Comfort &rarr;</button>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             STEP 2: EXPERIENCE & DEVICE CONTEXT
+             ========================================== -->
+        <div id="step-panel-2" class="step-panel" aria-labelledby="step-title-2">
+          <h2 id="step-title-2" class="card-header-underlined" tabindex="-1">Step 2: Experience &amp; Device Context</h2>
+          
+          <div class="field-group">
+            <label for="primary-device" class="field-label">Which computer or device will you use for your hands-on practice?</label>
+            <select id="primary-device" class="input-select" onchange="updatePrompt()">
+              <option value="mac">Apple Mac (macOS)</option>
+              <option value="windows">Microsoft Windows PC</option>
+              <option value="ipad">iPad or Tablet device</option>
+              <option value="chromebook">Chromebook</option>
+              <option value="other">Multiple / Other operating system</option>
+            </select>
+            <span class="field-help">Ensures that the AI tutor provides instructions, keyboard shortcuts, and troubleshooting steps tailored to your specific device.</span>
+          </div>
+
+          <fieldset>
+            <legend>What is your current familiarity with this topic or tool?</legend>
+            <div class="selection-group grid-2">
+              
+              <label class="option-label">
+                <input type="radio" name="familiarity" value="novice" class="option-input" checked onchange="updatePrompt()">
+                <span class="option-details">
+                  <span class="option-title">Completely New</span>
+                  <span class="option-desc">I have never used this tool or worked on this topic before. I need detailed, foundational explanations.</span>
+                </span>
+              </label>
+
+              <label class="option-label">
+                <input type="radio" name="familiarity" value="conceptual" class="option-input" onchange="updatePrompt()">
+                <span class="option-details">
+                  <span class="option-title">Conceptually Familiar</span>
+                  <span class="option-desc">I understand the high-level concepts and terms, but have very little or no hands-on experience using it.</span>
+                </span>
+              </label>
+
+              <label class="option-label">
+                <input type="radio" name="familiarity" value="rust" class="option-input" onchange="updatePrompt()">
+                <span class="option-details">
+                  <span class="option-title">Transitioning from Legacy Tools</span>
+                  <span class="option-desc">I am experienced with older versions or similar legacy software, but need to adapt to modern interfaces or cloud tools.</span>
+                </span>
+              </label>
+
+              <label class="option-label">
+                <input type="radio" name="familiarity" value="rusty_intermediate" class="option-input" onchange="updatePrompt()">
+                <span class="option-details">
+                  <span class="option-title">Rusty / Occasional User</span>
+                  <span class="option-desc">I use this occasionally but lack a systematic understanding and want to learn structured, efficient practices.</span>
+                </span>
+              </label>
+
+            </div>
+          </fieldset>
+
+          <div class="field-group">
+            <label for="prior-experience" class="field-label">Optional: Detail any prior technologies you are comfortable with (or general comments):</label>
+            <input type="text" id="prior-experience" class="input-text" placeholder="e.g., Familiar with desktop Word but new to collaborative Google Docs" oninput="updatePrompt()">
+          </div>
+
+          <div role="region" aria-label="Step 2 Growth Mindset Insight" class="callout callout-info" style="padding: 0.75rem 1rem; margin: 1rem 0;">
+            <p style="font-size: 0.95rem;"><strong>Growth Insight:</strong> Frame what you don't know as a space for upcoming discovery. Your conceptual intelligence is already fully developed; we are simply calibrating the hands-on starting point to match your needs.</p>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="prevStep(1)">&larr; Back</button>
+            <button type="button" class="btn btn-primary" onclick="nextStep(3)">Next: Goals &amp; Committed Time &rarr;</button>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             STEP 3: GOALS & COMMITMENT
+             ========================================== -->
+        <div id="step-panel-3" class="step-panel" aria-labelledby="step-title-3">
+          <h2 id="step-title-3" class="card-header-underlined" tabindex="-1">Step 3: Define Goals &amp; Time Commitment</h2>
+          
+          <div class="field-group">
+            <label for="project-goal" class="field-label">Describe a concrete project or outcome you want to work toward:</label>
+            <textarea id="project-goal" class="input-textarea" rows="2" placeholder="e.g., I want to compile and edit my academic memoirs and publish the first chapter to Substack." oninput="updatePrompt()"></textarea>
+            <span class="field-help">Learning is most effective when project-based. Examples: digitizing a slide library, setting up a shared folder, or generating graphs for research.</span>
+          </div>
+
+          <fieldset>
+            <legend>How much study and hands-on practice time can you allocate?</legend>
+            <div class="selection-group">
+              
+              <label class="option-label">
+                <input type="radio" name="time_commitment" value="light" class="option-input" checked onchange="updatePrompt()">
+                <span class="option-details">
+                  <span class="option-title">1 to 2 hours per week</span>
+                  <span class="option-desc">Exploratory pace. Best for getting comfortable without adding pressure.</span>
+                </span>
+              </label>
+
+              <label class="option-label">
+                <input type="radio" name="time_commitment" value="moderate" class="option-input" onchange="updatePrompt()">
+                <span class="option-details">
+                  <span class="option-title">3 to 5 hours per week</span>
+                  <span class="option-desc">Steady progress. Balancing conceptual reading with regular practical tasks.</span>
+                </span>
+              </label>
+
+              <label class="option-label">
+                <input type="radio" name="time_commitment" value="deep" class="option-input" onchange="updatePrompt()">
+                <span class="option-details">
+                  <span class="option-title">6+ hours per week</span>
+                  <span class="option-desc">Focused acceleration. Ready to dive deep and practice frequently.</span>
+                </span>
+              </label>
+
+            </div>
+          </fieldset>
+
+          <div class="field-group">
+            <label for="plan-duration" class="field-label">What target timeframe do you prefer for this learning plan?</label>
+            <select id="plan-duration" class="input-select" onchange="updatePrompt()">
+              <option value="4_weeks">4 Weeks (Short, focused milestone)</option>
+              <option value="8_weeks">8 Weeks (Standard comprehensive block)</option>
+              <option value="self_paced" selected>Self-paced / Adaptive weekly modules</option>
+            </select>
+          </div>
+
+          <div role="region" aria-label="Step 3 Growth Mindset Insight" class="callout callout-info" style="padding: 0.75rem 1rem; margin: 1rem 0;">
+            <p style="font-size: 0.95rem;"><strong>Growth Insight:</strong> Learning is a marathon, not a sprint. Choosing a smaller, highly consistent weekly commitment keeps motivation high and avoids cognitive fatigue.</p>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="prevStep(2)">&larr; Back</button>
+            <button type="button" class="btn btn-primary" onclick="nextStep(4)">Next: Pedagogy &amp; Coach Style &rarr;</button>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             STEP 4: COGNITIVE STYLE & PERSONA
+             ========================================== -->
+        <div id="step-panel-4" class="step-panel" aria-labelledby="step-title-4">
+          <h2 id="step-title-4" class="card-header-underlined" tabindex="-1">Step 4: Pedagogy &amp; Coach Style</h2>
+          
+          <fieldset>
+            <legend>What persona should the AI adopt to coach you?</legend>
+            <div class="selection-group grid-2">
+              
+              <label class="option-label">
+                <input type="radio" name="ai_persona" value="mentor" class="option-input" checked onchange="updatePrompt()">
+                <span class="option-details">
+                  <span class="option-title">Patient Technical Coach</span>
+                  <span class="option-desc">Emphasizes step-by-step sequences, explains technical terms as they arise, anticipates points of confusion, and highlights error-recovery strategies.</span>
+                </span>
+              </label>
+
+              <label class="option-label">
+                <input type="radio" name="ai_persona" value="peer" class="option-input" onchange="updatePrompt()">
+                <span class="option-details">
+                  <span class="option-title">Academic Peer Colleague</span>
+                  <span class="option-desc">Presents technical processes with conceptual depth, draws connections/analogies to general scientific/academic structures, and respects your intellectual expertise.</span>
+                </span>
+              </label>
+
+              <label class="option-label">
+                <input type="radio" name="ai_persona" value="socratic" class="option-input" onchange="updatePrompt()">
+                <span class="option-details">
+                  <span class="option-title">Socratic Dialogist</span>
+                  <span class="option-desc">Asks guiding questions to lead you to the solution, checks your understanding at key milestones, and adjusts directions dynamically.</span>
+                </span>
+              </label>
+
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>How would you like the lessons and plan formatted?</legend>
+            <div class="selection-group grid-2">
+              
+              <label class="option-label">
+                <input type="radio" name="lesson_format" value="syllabus" class="option-input" checked onchange="updatePrompt()">
+                <span class="option-details">
+                  <span class="option-title">Weekly Syllabus</span>
+                  <span class="option-desc">A structured curriculum with explicit conceptual outlines and corresponding weekly practice exercises.</span>
+                </span>
+              </label>
+
+              <label class="option-label">
+                <input type="radio" name="lesson_format" value="milestones" class="option-input" onchange="updatePrompt()">
+                <span class="option-details">
+                  <span class="option-title">Project Milestones Flow</span>
+                  <span class="option-desc">Lessons mapped to specific sequential outputs required to build your final target project.</span>
+                </span>
+              </label>
+
+              <label class="option-label">
+                <input type="radio" name="lesson_format" value="diagnostic" class="option-input" onchange="updatePrompt()">
+                <span class="option-details">
+                  <span class="option-title">Interactive Q&amp;A Modules</span>
+                  <span class="option-desc">The AI asks you short diagnostics to test your skill level, then reveals the relevant subset of instructions.</span>
+                </span>
+              </label>
+
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>What final output format do you want for your learning plan?</legend>
+            <div class="selection-group grid-2">
+              
+              <label class="option-label">
+                <input type="radio" name="output_format" value="chat" class="option-input" checked onchange="updatePrompt()">
+                <span class="option-details">
+                  <span class="option-title">Standard Chat Dialogue</span>
+                  <span class="option-desc">Deliver lessons directly in the chat interface. Best for active Socratic dialogue and Q&amp;A.</span>
+                </span>
+              </label>
+
+              <label class="option-label">
+                <input type="radio" name="output_format" value="word" class="option-input" onchange="updatePrompt()">
+                <span class="option-details">
+                  <span class="option-title">Word Document Format</span>
+                  <span class="option-desc">Formatted in clean Markdown headings, optimized to copy and paste directly into Microsoft Word.</span>
+                </span>
+              </label>
+
+              <label class="option-label">
+                <input type="radio" name="output_format" value="excel" class="option-input" onchange="updatePrompt()">
+                <span class="option-details">
+                  <span class="option-title">Excel Spreadsheet Table</span>
+                  <span class="option-desc">Structured as a CSV or text table with clear columns, optimized to paste into Excel or Google Sheets.</span>
+                </span>
+              </label>
+
+              <label class="option-label">
+                <input type="radio" name="output_format" value="html" class="option-input" onchange="updatePrompt()">
+                <span class="option-details">
+                  <span class="option-title">Interactive Web Page (HTML)</span>
+                  <span class="option-desc">Formatted as HTML code with CSS checkboxes, which you can save to open locally as a checklist website.</span>
+                </span>
+              </label>
+
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Instructional Enhancements (Select all that apply):</legend>
+            <div class="selection-group">
+              
+              <label class="option-label">
+                <input type="checkbox" id="pref-jargon" class="option-input" checked onchange="updatePrompt()">
+                <span class="option-details">
+                  <span class="option-title">Jargon Translation</span>
+                  <span class="option-desc">Request the AI automatically define technical abbreviations, jargon, and contemporary tech terms (e.g. cloud, repository, endpoint) in plain language.</span>
+                </span>
+              </label>
+
+              <label class="option-label">
+                <input type="checkbox" id="pref-troubleshoot" class="option-input" checked onchange="updatePrompt()">
+                <span class="option-details">
+                  <span class="option-title">Prioritize Error Recovery</span>
+                  <span class="option-desc">Explicitly request a troubleshooting subsection in every lesson detailing "what to look for if this fails" to build confidence when practicing.</span>
+                </span>
+              </label>
+
+              <label class="option-label">
+                <input type="checkbox" id="pref-analogies" class="option-input" checked onchange="updatePrompt()">
+                <span class="option-details">
+                  <span class="option-title">Academic &amp; Historical Analogies</span>
+                  <span class="option-desc">Instruct the AI to use rich conceptual analogies from academic fields, research methodologies, or history to explain computing patterns.</span>
+                </span>
+              </label>
+
+            </div>
+          </fieldset>
+
+          <div role="region" aria-label="Step 4 Growth Mindset Insight" class="callout callout-info" style="padding: 0.75rem 1rem; margin: 1rem 0;">
+            <p style="font-size: 0.95rem;"><strong>Growth Insight:</strong> Tailoring your learning pathway is an active skill. By configuring the AI's dialogue style, you transform a generic assistant into a customized, socratic academic companion.</p>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="prevStep(3)">&larr; Back</button>
+            <button type="button" class="btn btn-primary" onclick="nextStep(5)">Next: Review &amp; Copy Prompt &rarr;</button>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             STEP 5: PROMPT GENERATION & EXPORT
+             ========================================== -->
+        <div id="step-panel-5" class="step-panel" aria-labelledby="step-title-5">
+          <h2 id="step-title-5" class="card-header-underlined" tabindex="-1">Step 5: Review &amp; Copy Prompt</h2>
+          
+          <div role="note" aria-label="Next steps" class="callout callout-next" style="padding: 0.75rem 1rem; margin: 1rem 0;">
+            <p><strong>Next steps:</strong></p>
+            <ol style="margin-top: 0.25rem; margin-bottom: 0.25rem; padding-left: 1.25rem; font-size: 0.95rem;">
+              <li>Review the assembled prompt text in the preview box on the right (or at the bottom if on mobile).</li>
+              <li>Click <strong>Copy Prompt</strong> or <strong>Save to Text File</strong>.</li>
+              <li>Open your chosen AI chat assistant (such as Google Gemini, Claude, or ChatGPT).</li>
+              <li>Paste the text into the message box, press enter, and begin your learning journey!</li>
+            </ol>
+            <p style="font-size: 0.95rem; margin-top: 0.25rem;">All data is processed safely in your browser local storage. You can return to adjust details anytime.</p>
+          </div>
+
+          <div role="region" aria-label="Step 5 Growth Mindset Insight" class="callout callout-info" style="padding: 0.75rem 1rem; margin: 1rem 0;">
+            <p style="font-size: 0.95rem;"><strong>Growth Insight:</strong> You have constructed a highly structured, scientifically sound learning framework. Remember: when learning with AI, if an answer is confusing, you have the agency to ask the AI to rephrase, simplify, or give a fresh analogy. Learning is a dialogue.</p>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="prevStep(4)">&larr; Back</button>
+            <div style="display: flex; gap: 0.5rem;">
+              <button type="button" id="export-btn-main" class="btn btn-secondary" onclick="exportPromptAsText()">Save File</button>
+              <button type="button" id="copy-btn-main" class="btn btn-primary" onclick="copyPrompt()">Copy Prompt</button>
+            </div>
+          </div>
+          
+          <div style="margin-top: 1.5rem; text-align: center;">
+            <button type="button" class="btn btn-danger" onclick="confirmReset()" aria-label="Reset builder to start over">Clear Options &amp; Start Over</button>
+          </div>
+        </div>
+
+      </form>
+    </section>
+
+    <!-- Column 2: Prompt Output Live Preview -->
+    <section class="preview-panel" aria-label="Prompt Output Live Preview">
+      <div class="preview-header">
+        <h2 class="preview-title">Live Prompt Preview</h2>
+        <span class="preview-badge">AI Input Text</span>
+      </div>
+      
+      <div style="margin-bottom: 0.75rem;">
+        <label for="generated-prompt" class="sr-only">Assembled AI learning prompt text area</label>
+        <textarea id="generated-prompt" class="live-prompt-box" readonly></textarea>
+      </div>
+
+      <div class="preview-btn-group">
+        <button type="button" id="copy-btn-preview" class="btn btn-secondary" style="display: flex; gap: 6px; justify-content: center; width: 100%;" onclick="copyPrompt()">
+          <svg aria-hidden="true" style="width: 18px; height: 18px; fill: currentColor;" viewBox="0 0 24 24">
+            <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+          </svg>
+          <span>Copy Prompt</span>
+        </button>
+        <button type="button" id="export-btn-preview" class="btn btn-secondary" style="display: flex; gap: 6px; justify-content: center; width: 100%;" onclick="exportPromptAsText()">
+          <svg aria-hidden="true" style="width: 18px; height: 18px; fill: currentColor;" viewBox="0 0 24 24">
+            <path d="M19 12v7H5v-7H3v7c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2zm-6 .67l2.59-2.58L17 11.5l-5 5-5-5 1.41-1.41L11 12.67V3h2v9.67z"/>
+          </svg>
+          <span>Save File</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <p style="margin-top: 0; margin-bottom: 0.25rem;">Learning Plan Builder. Emeritus Institute, Saddleback College. <a href="https://cantus.us/emeritus" target="_blank" rel="noopener noreferrer">Professor Cantus</a></p>
+      <p style="margin-bottom: 0;">
+        All choices are stored locally on your device.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       VANILLA JAVASCRIPT LOGIC
+       ========================================== -->
+  <script>
+    // State representation
+    let appState = {
+      currentStep: 1,
+      topic: 'ai_research',
+      customTopic: '',
+      device: 'mac',
+      familiarity: 'novice',
+      priorExperience: '',
+      projectGoal: '',
+      timeCommitment: 'light',
+      planDuration: 'self_paced',
+      aiPersona: 'mentor',
+      lessonFormat: 'syllabus',
+      outputFormat: 'chat',
+      prefJargon: true,
+      prefTroubleshoot: true,
+      prefAnalogies: true
+    };
+
+    // Mapping keys to human readable descriptions for the compiled prompt
+    const topicDescriptions = {
+      ai_research: "Generative AI in Research (summarizing, drafting assistance, dialogue partner)",
+      digital_archiving: "Digital Archiving & Asset Preservation (digitizing documents, cloud backup, file management)",
+      publishing: "Self-Publishing & Online Newsletters (WordPress, Substack, Medium)",
+      collaboration: "Presentations & Collaboration (Zoom, Google Suite, Slack)",
+      data_analysis: "Data Visualization & Spreadsheets (Google Sheets, Excel formulas, charting)",
+      other: "Custom Topic"
+    };
+
+    const deviceDescriptions = {
+      mac: "Apple Mac (macOS)",
+      windows: "Microsoft Windows PC",
+      ipad: "Apple iPad / Tablet",
+      chromebook: "Google Chromebook",
+      other: "Multiple / Other devices"
+    };
+
+    const familiarityDescriptions = {
+      novice: "Completely New: I have never used this tool or worked on this topic before. Please start with absolute basics.",
+      conceptual: "Conceptually Familiar: I understand the theory and terms, but have very little or no hands-on experience using it.",
+      rust: "Transitioning: I am experienced with older or legacy software but need help adapting to modern/cloud versions.",
+      rusty_intermediate: "Rusty/Occasional User: I have used this tool occasionally but need a systematic, structured understanding."
+    };
+
+    const timeCommitmentDescriptions = {
+      light: "1 to 2 hours per week (Exploratory / relaxed cadence)",
+      moderate: "3 to 5 hours per week (Steady / balanced cadence)",
+      deep: "6+ hours per week (Focused / immersive cadence)"
+    };
+
+    const durationDescriptions = {
+      '4_weeks': "4 weeks of focused content milestones",
+      '8_weeks': "8 weeks of comprehensive modules",
+      'self_paced': "Self-paced / adaptive weekly modules"
+    };
+
+    const personaDescriptions = {
+      mentor: "Patient Technical Coach (Focus on clarity, step-by-step checklists, jargon definitions, and error recovery instructions)",
+      peer: "Academic Peer Colleague (Focus on conceptual depth, referencing academic frameworks or scientific models, and avoiding simple tones)",
+      socratic: "Socratic Dialogist (Focus on asking guiding questions, check-ins after each step, and letting me figure out details with hints)"
+    };
+
+    const formatDescriptions = {
+      syllabus: "Weekly Syllabus (A structured curriculum with explicit concepts and practice files/exercises)",
+      milestones: "Project Milestones Flow (Lessons organized sequentially in order to produce my desired project)",
+      diagnostic: "Interactive Q&A Modules (Explain a small topic, ask a diagnostic query to test my grasp, and adapt output dynamically)"
+    };
+
+    const outputFormatDescriptions = {
+      chat: "Standard Chat Dialogue (Deliver lessons directly in the chat window, best for active conversation and Q&A)",
+      word: "Word Document Format (Output the plan formatted as clean Markdown headings with page breaks, optimized to copy and paste directly into Microsoft Word)",
+      excel: "Excel Spreadsheet Table (Output the plan structured as a CSV or text table with clear columns, optimized to paste into Excel or Google Sheets)",
+      html: "Interactive Web Page (Output the plan formatted as a complete single-file HTML code block with CSS checkboxes that I can save to open locally as a checklist website)"
+    };
+
+    // Load state from localStorage on init
+    function initApp() {
+      const savedState = localStorage.getItem('tech_plan_builder_state');
+      if (savedState) {
+        try {
+          const parsed = JSON.parse(savedState);
+          // Only copy keys that exist in appState
+          for (let key in appState) {
+            if (parsed.hasOwnProperty(key)) {
+              appState[key] = parsed[key];
+            }
+          }
+        } catch (e) {
+          console.warn("Failed to load saved state", e);
+        }
+      }
+      
+      // Update form values based on state
+      syncStateToForm();
+      
+      // Navigate to current step
+      showStep(appState.currentStep);
+      
+      // Perform initial prompt rendering
+      updatePrompt();
+    }
+
+    // Write form values back into appState
+    function syncFormToState() {
+      // Step 1: Topic
+      const topicEl = document.querySelector('input[name="topic"]:checked');
+      if (topicEl) appState.topic = topicEl.value;
+      appState.customTopic = document.getElementById('custom-topic').value;
+
+      // Step 2: Experience
+      appState.device = document.getElementById('primary-device').value;
+      const familiarityEl = document.querySelector('input[name="familiarity"]:checked');
+      if (familiarityEl) appState.familiarity = familiarityEl.value;
+      appState.priorExperience = document.getElementById('prior-experience').value;
+
+      // Step 3: Goal
+      appState.projectGoal = document.getElementById('project-goal').value;
+      const timeEl = document.querySelector('input[name="time_commitment"]:checked');
+      if (timeEl) appState.timeCommitment = timeEl.value;
+      appState.planDuration = document.getElementById('plan-duration').value;
+
+      // Step 4: Pedagogy
+      const personaEl = document.querySelector('input[name="ai_persona"]:checked');
+      if (personaEl) appState.aiPersona = personaEl.value;
+      const formatEl = document.querySelector('input[name="lesson_format"]:checked');
+      if (formatEl) appState.lessonFormat = formatEl.value;
+      const outputFormatEl = document.querySelector('input[name="output_format"]:checked');
+      if (outputFormatEl) appState.outputFormat = outputFormatEl.value;
+      
+      appState.prefJargon = document.getElementById('pref-jargon').checked;
+      appState.prefTroubleshoot = document.getElementById('pref-troubleshoot').checked;
+      appState.prefAnalogies = document.getElementById('pref-analogies').checked;
+
+      // Persist state
+      localStorage.setItem('tech_plan_builder_state', JSON.stringify(appState));
+    }
+
+    // Set form controls from appState
+    function syncStateToForm() {
+      // Step 1: Topic
+      const topicRadio = document.querySelector(`input[name="topic"][value="${appState.topic}"]`);
+      if (topicRadio) topicRadio.checked = true;
+      document.getElementById('custom-topic').value = appState.customTopic;
+      toggleOtherInput(appState.topic === 'other', false);
+
+      // Step 2: Experience
+      document.getElementById('primary-device').value = appState.device;
+      const famRadio = document.querySelector(`input[name="familiarity"][value="${appState.familiarity}"]`);
+      if (famRadio) famRadio.checked = true;
+      document.getElementById('prior-experience').value = appState.priorExperience;
+
+      // Step 3: Goal
+      document.getElementById('project-goal').value = appState.projectGoal;
+      const timeRadio = document.querySelector(`input[name="time_commitment"][value="${appState.timeCommitment}"]`);
+      if (timeRadio) timeRadio.checked = true;
+      document.getElementById('plan-duration').value = appState.planDuration;
+
+      // Step 4: Pedagogy
+      const personaRadio = document.querySelector(`input[name="ai_persona"][value="${appState.aiPersona}"]`);
+      if (personaRadio) personaRadio.checked = true;
+      const formatRadio = document.querySelector(`input[name="lesson_format"][value="${appState.lessonFormat}"]`);
+      if (formatRadio) formatRadio.checked = true;
+      const outputFormatRadio = document.querySelector(`input[name="output_format"][value="${appState.outputFormat}"]`);
+      if (outputFormatRadio) outputFormatRadio.checked = true;
+      
+      document.getElementById('pref-jargon').checked = appState.prefJargon;
+      document.getElementById('pref-troubleshoot').checked = appState.prefTroubleshoot;
+      document.getElementById('pref-analogies').checked = appState.prefAnalogies;
+    }
+
+    // Show/hide other custom topic text input
+    function toggleOtherInput(show, shouldFocus = true) {
+      const container = document.getElementById('conditional-topic-container');
+      const input = document.getElementById('custom-topic');
+      if (show) {
+        container.classList.add('show');
+        input.setAttribute('required', 'true');
+        if (shouldFocus) {
+          input.focus();
+        }
+      } else {
+        container.classList.remove('show');
+        input.removeAttribute('required');
+      }
+      updatePrompt();
+    }
+
+    // Move to step (1-5)
+    function showStep(stepNumber) {
+      // Hide all panels
+      document.querySelectorAll('.step-panel').forEach(panel => {
+        panel.classList.remove('active');
+      });
+
+      // Show requested step
+      const currentPanel = document.getElementById(`step-panel-${stepNumber}`);
+      if (currentPanel) {
+        currentPanel.classList.add('active');
+        appState.currentStep = stepNumber;
+        
+        // Save step position in state
+        localStorage.setItem('tech_plan_builder_state', JSON.stringify(appState));
+        
+        // Update Progress bar indicators
+        const progressFill = document.getElementById('progress-bar');
+        const progressStepText = document.getElementById('progress-step-text');
+        const progressPercentageText = document.getElementById('progress-percentage-text');
+        
+        const percentage = stepNumber * 20;
+        progressFill.style.width = `${percentage}%`;
+        progressFill.setAttribute('aria-valuenow', stepNumber);
+        
+        const stepTitles = [
+          "Select Topic",
+          "Tech Context & Comfort",
+          "Goals & Time Commitment",
+          "Pedagogy & Coach Style",
+          "Review & Copy Prompt"
+        ];
+        
+        progressStepText.textContent = `Step ${stepNumber} of 5: ${stepTitles[stepNumber - 1]}`;
+        progressPercentageText.textContent = `${percentage}% Complete`;
+
+        // Shift keyboard/accessibility focus to step title for screen readers
+        const titleEl = document.getElementById(`step-title-${stepNumber}`);
+        if (titleEl) {
+          titleEl.focus();
+        }
+      }
+    }
+
+    // Validation checks before moving to the next step
+    function validateStep(currentStep) {
+      const errorDiv = document.getElementById('validation-error');
+      
+      // Reset error state
+      errorDiv.style.display = 'none';
+
+      if (currentStep === 1) {
+        const topicRadio = document.querySelector('input[name="topic"]:checked');
+        if (!topicRadio) {
+          showValidationError("Please select a technical focus topic to proceed.");
+          return false;
+        }
+        if (topicRadio.value === 'other') {
+          const customVal = document.getElementById('custom-topic').value.trim();
+          if (customVal === '') {
+            showValidationError("Please specify your customized technological topic in the field provided.");
+            document.getElementById('custom-topic').focus();
+            return false;
+          }
+        }
+      }
+      
+      if (currentStep === 3) {
+        const goalVal = document.getElementById('project-goal').value.trim();
+        if (goalVal === '') {
+          showValidationError("Please outline a specific learning project or outcome to make the instruction goal-oriented.");
+          document.getElementById('project-goal').focus();
+          return false;
+        }
+      }
+
+      return true;
+    }
+
+    function showValidationError(message) {
+      const errorDiv = document.getElementById('validation-error');
+      const errorMsg = document.getElementById('validation-msg');
+      errorMsg.textContent = message;
+      errorDiv.style.display = 'block';
+      errorDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      
+      // Announce error to screen readers
+      const ariaAnnounce = document.getElementById('aria-announce');
+      ariaAnnounce.textContent = 'Validation error: ' + message;
+    }
+
+    // Navigation triggers
+    function nextStep(targetStep) {
+      syncFormToState();
+      if (validateStep(targetStep - 1)) {
+        showStep(targetStep);
+      }
+    }
+
+    // Back trigger
+    function prevStep(targetStep) {
+      syncFormToState();
+      // Reset validation error if any
+      document.getElementById('validation-error').style.display = 'none';
+      showStep(targetStep);
+    }
+
+    // Generate output prompt based on state
+    function updatePrompt() {
+      // Sync latest user entries
+      syncFormToState();
+      
+      const topicLabel = appState.topic === 'other' 
+        ? (appState.customTopic ? appState.customTopic.trim() : "Custom Technological Focus")
+        : topicDescriptions[appState.topic];
+      
+      const deviceLabel = deviceDescriptions[appState.device];
+      const famLabel = familiarityDescriptions[appState.familiarity];
+      const commitmentLabel = timeCommitmentDescriptions[appState.timeCommitment];
+      const durationLabel = durationDescriptions[appState.planDuration];
+      const personaLabel = personaDescriptions[appState.aiPersona];
+      const formatLabel = formatDescriptions[appState.lessonFormat];
+      const outputFormatLabel = outputFormatDescriptions[appState.outputFormat];
+
+      // Assemble instructions list
+      let instructionalPreferences = [];
+      if (appState.prefJargon) {
+        instructionalPreferences.push("- **Translate Jargon:** Provide explicit definitions of modern technological jargon, software architecture terms, and acronyms immediately as they arise.");
+      }
+      if (appState.prefTroubleshoot) {
+        instructionalPreferences.push("- **Focus on Error Recovery:** For every practical activity, include a dedicated troubleshooting block showing common warnings, system messages, or issues, with instructions on how to recover.");
+      }
+      if (appState.prefAnalogies) {
+        instructionalPreferences.push("- **Academic & Historical Analogies:** Use conceptual analogies drawn from academic research methodology, historical developments, library sciences, or literature to clarify computing patterns.");
+      }
+
+      const instructionalPreferencesText = instructionalPreferences.length > 0 
+        ? "\n" + instructionalPreferences.join("\n")
+        : "\n- Explain processes in accessible language.";
+
+      // Build main Markdown Prompt
+      const compiledPrompt = `You are a patient, expert technical mentor specializing in tutoring graduate-level emeritus scholars and senior professionals. I would like your assistance in designing a tailored, step-by-step technological learning plan. Please adopt a growth-mindset orientation—reminding me that technical skills are learned step-by-step through iteration and that errors are normal aspects of development.
+
+Here is my learning profile, environment, and educational targets:
+
+1. **Target Technology / Focus:**
+   - Topic: ${topicLabel}
+
+2. **Technical Environment & Comfort Level:**
+   - Operating Device: ${deviceLabel}
+   - Comfort Level: ${famLabel}
+   ${appState.priorExperience ? `- Prior Experience Context: ${appState.priorExperience}` : ''}
+
+3. **My Target Project & Timeframe:**
+   - Concrete Learning Goal: ${appState.projectGoal || "[Specify project goal details]"}
+   - Scheduled Practice Time: ${commitmentLabel}
+   - Target Timeframe: ${durationLabel}
+
+4. **Pedagogical Structure & Communication Preferences:**
+   - AI Instructor Persona: ${personaLabel}
+   - Curriculum Layout Format: ${formatLabel}
+   - Plan Output Delivery Style: ${outputFormatLabel}
+   - Special Instructions:${instructionalPreferencesText}
+
+Please begin by adopting my selected Persona. Construct the structured learning plan matching my timeline. Deliver the output in my selected Plan Output Delivery Style (for example, if I chose Microsoft Word, format the plan using Markdown with hashes and clean paragraph breaks so I can drop it directly into Word; if I chose Excel, output it as a structured table with clear rows and columns; if I chose Interactive Web Page, output the complete, copyable HTML code block containing checkboxes). For each milestone or module, provide:
+- **Conceptual Grounding:** Explain the mechanism in plain, clear language.
+- **Hands-on Practice Activity:** Specific, actionable operations to perform on my ${deviceLabel} device.
+- **Error-Recovery Guide:** Clear indications of what could go wrong and how to fix it.
+
+Do not dump all modules at once. Give me the high-level outline of the plan first in your chosen output style, then ask if I am ready to begin the first lesson, and wait for my response.`;
+
+      document.getElementById('generated-prompt').value = compiledPrompt;
+    }
+
+    // Copy to clipboard with UI transition
+    function copyPrompt() {
+      // First ensure the prompt textarea is fully populated
+      updatePrompt();
+      const promptArea = document.getElementById('generated-prompt');
+      
+      // Use Clipboard API
+      navigator.clipboard.writeText(promptArea.value).then(() => {
+        // Successful copy UI adjustments
+        const mainCopyBtn = document.getElementById('copy-btn-main');
+        const previewCopyBtn = document.getElementById('copy-btn-preview');
+        const ariaAnnounce = document.getElementById('aria-announce');
+        
+        // Update main button text if visible (Step 5)
+        if (mainCopyBtn) {
+          const originalMainText = mainCopyBtn.textContent;
+          mainCopyBtn.textContent = 'Prompt Copied! ✓';
+          mainCopyBtn.style.backgroundColor = 'var(--green-accent)';
+          mainCopyBtn.style.borderColor = 'var(--green-accent)';
+          
+          setTimeout(() => {
+            mainCopyBtn.textContent = originalMainText;
+            mainCopyBtn.style.backgroundColor = 'var(--teal-accent)';
+            mainCopyBtn.style.borderColor = 'var(--teal-accent)';
+          }, 3000);
+        }
+
+        // Update side preview copy button
+        const previewSpan = previewCopyBtn.querySelector('span');
+        const originalPreviewText = previewSpan.textContent;
+        previewSpan.textContent = 'Copied! ✓';
+        previewCopyBtn.style.backgroundColor = 'var(--green-accent)';
+        previewCopyBtn.style.color = '#ffffff';
+        previewCopyBtn.style.borderColor = 'var(--green-accent)';
+
+        setTimeout(() => {
+          previewSpan.textContent = originalPreviewText;
+          previewCopyBtn.style.backgroundColor = 'var(--bg-surface)';
+          previewCopyBtn.style.color = 'var(--teal-accent)';
+          previewCopyBtn.style.borderColor = 'var(--teal-accent)';
+        }, 3000);
+
+        // Screen reader announcement
+        ariaAnnounce.textContent = 'Learning prompt successfully copied to clipboard.';
+      }).catch(err => {
+        console.error('Copy failed: ', err);
+        alert('Unable to copy automatically. Please click inside the preview box, select all text, and copy manually.');
+      });
+    }
+
+    // Export generated prompt as a .txt file
+    function exportPromptAsText() {
+      updatePrompt();
+      const promptText = document.getElementById('generated-prompt').value;
+      
+      // Construct a clean filename based on topic
+      let topicClean = appState.topic;
+      if (topicClean === 'other' && appState.customTopic) {
+        topicClean = appState.customTopic.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+      }
+      const filename = `technology_learning_plan_${topicClean}.txt`;
+      
+      try {
+        const blob = new Blob([promptText], { type: 'text/plain;charset=utf-8' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = filename;
+        link.style.display = 'none';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        
+        // Success feedback
+        const mainExportBtn = document.getElementById('export-btn-main');
+        const previewExportBtn = document.getElementById('export-btn-preview');
+        const ariaAnnounce = document.getElementById('aria-announce');
+        
+        if (mainExportBtn) {
+          const originalMainText = mainExportBtn.textContent;
+          mainExportBtn.textContent = 'Saved! ✓';
+          mainExportBtn.style.backgroundColor = 'var(--green-accent)';
+          mainExportBtn.style.borderColor = 'var(--green-accent)';
+          mainExportBtn.style.color = '#ffffff';
+          
+          setTimeout(() => {
+            mainExportBtn.textContent = originalMainText;
+            mainExportBtn.style.backgroundColor = 'var(--bg-surface)';
+            mainExportBtn.style.borderColor = 'var(--teal-accent)';
+            mainExportBtn.style.color = 'var(--teal-accent)';
+          }, 3000);
+        }
+
+        const previewSpan = previewExportBtn.querySelector('span');
+        const originalPreviewText = previewSpan.textContent;
+        previewSpan.textContent = 'Saved! ✓';
+        previewExportBtn.style.backgroundColor = 'var(--green-accent)';
+        previewExportBtn.style.color = '#ffffff';
+        previewExportBtn.style.borderColor = 'var(--green-accent)';
+
+        setTimeout(() => {
+          previewSpan.textContent = originalPreviewText;
+          previewExportBtn.style.backgroundColor = 'var(--bg-surface)';
+          previewExportBtn.style.color = 'var(--teal-accent)';
+          previewExportBtn.style.borderColor = 'var(--teal-accent)';
+        }, 3000);
+
+        ariaAnnounce.textContent = 'Prompt successfully saved as a text file.';
+      } catch (err) {
+        console.error('File export failed: ', err);
+        alert('File download failed. Please select and copy the prompt text manually.');
+      }
+    }
+
+    // Reset options confirmation
+    function confirmReset() {
+      if (confirm("Are you sure you want to clear your selections and start the prompt builder over? This will remove all saved inputs.")) {
+        localStorage.removeItem('tech_plan_builder_state');
+        
+        // Reset state object
+        appState = {
+          currentStep: 1,
+          topic: 'ai_research',
+          customTopic: '',
+          device: 'mac',
+          familiarity: 'novice',
+          priorExperience: '',
+          projectGoal: '',
+          timeCommitment: 'light',
+          planDuration: 'self_paced',
+          aiPersona: 'mentor',
+          lessonFormat: 'syllabus',
+          prefJargon: true,
+          prefTroubleshoot: true,
+          prefAnalogies: true
+        };
+        
+        syncStateToForm();
+        updatePrompt();
+        showStep(1);
+        
+        const ariaAnnounce = document.getElementById('aria-announce');
+        ariaAnnounce.textContent = 'Form cleared. Builder reset to Step 1.';
+      }
+    }
+
+    // Initial page load trigger
+    window.addEventListener('DOMContentLoaded', () => {
+      initApp();
+      
+      // Auto-save form changes when elements blur or change
+      document.querySelectorAll('input, select, textarea').forEach(el => {
+        el.addEventListener('change', updatePrompt);
+        el.addEventListener('input', updatePrompt);
+      });
+    });
+  </script>
+</body>
+</html>
