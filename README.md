@@ -2,7 +2,7 @@
 
 An interactive, single-page web application designed to help emeritus scholars construct highly customized, pedagogically structured prompts. These prompts instruct Generative AI tools (such as Gemini, Claude, or ChatGPT) to act as patient, personalized technical coaches.
 
-**[View the Live Learning Plan Builder](https://YOUR_GITHUB_PAGES_URL_HERE)**
+**[View the Live Learning Plan Builder](https://sc137.github.io/Learning-Plan-Prompt-Builder/)**
 
 ---
 
