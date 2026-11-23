@@ -170,7 +170,7 @@
 
     @media (max-width: 900px) {
       .app-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         margin: 1rem auto;
       }
     }
@@ -377,6 +377,7 @@
       justify-content: space-between;
       margin-top: 1.5rem;
       gap: 0.75rem;
+      flex-wrap: wrap;
     }
 
     .btn {
@@ -431,6 +432,50 @@
       border-color: var(--text-muted) !important;
       color: var(--text-muted) !important;
       background-color: var(--bg-warm-panel) !important;
+    }
+
+    .selected-topic {
+      overflow-wrap: anywhere;
+    }
+
+    /* Review summary */
+    .review-summary {
+      margin: 0;
+    }
+
+    .review-summary > div {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.5rem 1rem;
+      align-items: center;
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--bg-warm-panel);
+    }
+
+    .review-summary dt {
+      grid-column: 1;
+      font-weight: 700;
+    }
+
+    .review-summary dd {
+      grid-column: 1;
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .review-summary .review-edit {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+
+    .field-error {
+      color: var(--red-accent);
+      font-weight: 700;
+      margin: 0.25rem 0 0;
+    }
+
+    .input-textarea[aria-invalid="true"] {
+      border-color: var(--red-accent);
     }
 
     /* Live Output Box & Preview Panel */
@@ -492,6 +537,16 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 0.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .preview-panel {
+        position: static;
+      }
+
+      .preview-btn-group {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+      }
     }
 
     /* Utility Screen Reader Announcement Area */
@@ -576,11 +631,10 @@
       <!-- Progress Bar Indicator -->
       <div class="progress-container">
         <div class="progress-bar-bg">
-          <div id="progress-bar" class="progress-bar-fill" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" style="width: 20%;"></div>
+          <div id="progress-bar" class="progress-bar-fill" role="progressbar" aria-label="Prompt builder progress" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" aria-valuetext="Step 1 of 5" style="width: 20%;"></div>
         </div>
         <div class="progress-text">
           <span id="progress-step-text">Step 1 of 5: Select Topic</span>
-          <span id="progress-percentage-text">20% Complete</span>
         </div>
       </div>
 
@@ -673,6 +727,7 @@
              ========================================== -->
         <div id="step-panel-2" class="step-panel" aria-labelledby="step-title-2">
           <h2 id="step-title-2" class="card-header-underlined" tabindex="-1">Step 2: Experience &amp; Device Context</h2>
+          <p class="selected-topic"><strong>Selected topic:</strong> <span id="step-2-topic"></span></p>
           
           <div class="field-group">
             <label for="primary-device" class="field-label">Which computer or device will you use for your hands-on practice?</label>
@@ -747,9 +802,10 @@
           <h2 id="step-title-3" class="card-header-underlined" tabindex="-1">Step 3: Define Goals &amp; Time Commitment</h2>
           
           <div class="field-group">
-            <label for="project-goal" class="field-label">Describe a concrete project or outcome you want to work toward:</label>
-            <textarea id="project-goal" class="input-textarea" rows="2" placeholder="e.g., I want to compile and edit my academic memoirs and publish the first chapter to Substack." oninput="updatePrompt()"></textarea>
-            <span class="field-help">Learning is most effective when project-based. Examples: digitizing a slide library, setting up a shared folder, or generating graphs for research.</span>
+            <label for="project-goal" class="field-label">What project or outcome do you want to work toward? (Required)</label>
+            <textarea id="project-goal" class="input-textarea" rows="2" required aria-describedby="project-goal-help" placeholder="e.g., I want to compile and edit my academic memoirs and publish the first chapter to Substack." oninput="updatePrompt()"></textarea>
+            <p id="project-goal-error" class="field-error" hidden>Enter a project or outcome you want to work toward.</p>
+            <span id="project-goal-help" class="field-help">For example, digitize a slide library, set up a shared folder, or create graphs for your research.</span>
           </div>
 
           <fieldset>
@@ -956,11 +1012,35 @@
         <div id="step-panel-5" class="step-panel" aria-labelledby="step-title-5">
           <h2 id="step-title-5" class="card-header-underlined" tabindex="-1">Step 5: Review &amp; Copy Prompt</h2>
           
+          <h3>Your choices</h3>
+          <dl class="review-summary">
+            <div>
+              <dt>Topic</dt>
+              <dd><span id="review-topic"></span></dd>
+              <dd class="review-edit"><button type="button" class="btn btn-secondary" aria-label="Edit topic" onclick="editChoice(1)">Edit</button></dd>
+            </div>
+            <div>
+              <dt>Device</dt>
+              <dd><span id="review-device"></span></dd>
+              <dd class="review-edit"><button type="button" class="btn btn-secondary" aria-label="Edit device" onclick="editChoice(2)">Edit</button></dd>
+            </div>
+            <div>
+              <dt>Project goal</dt>
+              <dd><span id="review-goal"></span></dd>
+              <dd class="review-edit"><button type="button" class="btn btn-secondary" aria-label="Edit project goal" onclick="editChoice(3)">Edit</button></dd>
+            </div>
+            <div>
+              <dt>Plan output format</dt>
+              <dd><span id="review-output"></span></dd>
+              <dd class="review-edit"><button type="button" class="btn btn-secondary" aria-label="Edit plan output format" onclick="editChoice(4)">Edit</button></dd>
+            </div>
+          </dl>
+
           <div role="note" aria-label="Next steps" class="callout callout-next" style="padding: 0.75rem 1rem; margin: 1rem 0;">
             <p><strong>Next steps:</strong></p>
             <ol style="margin-top: 0.25rem; margin-bottom: 0.25rem; padding-left: 1.25rem; font-size: 0.95rem;">
-              <li>Review the assembled prompt text in the preview box on the right (or at the bottom if on mobile).</li>
-              <li>Click <strong>Copy Prompt</strong> or <strong>Save to Text File</strong>.</li>
+              <li>Read the prompt in the Live Prompt Preview.</li>
+              <li>Choose <strong>Copy Prompt</strong> or <strong>Save Text File</strong> below the preview.</li>
               <li>Open your chosen AI chat assistant (such as Google Gemini, Claude, or ChatGPT).</li>
               <li>Paste the text into the message box, press enter, and begin your learning journey!</li>
             </ol>
@@ -973,14 +1053,7 @@
 
           <div class="btn-row">
             <button type="button" class="btn btn-secondary" onclick="prevStep(4)">&larr; Back</button>
-            <div style="display: flex; gap: 0.5rem;">
-              <button type="button" id="export-btn-main" class="btn btn-secondary" onclick="exportPromptAsText()">Save File</button>
-              <button type="button" id="copy-btn-main" class="btn btn-primary" onclick="copyPrompt()">Copy Prompt</button>
-            </div>
-          </div>
-          
-          <div style="margin-top: 1.5rem; text-align: center;">
-            <button type="button" class="btn btn-danger" onclick="confirmReset()" aria-label="Reset builder to start over">Clear Options &amp; Start Over</button>
+            <button type="button" class="btn btn-danger" onclick="confirmReset()">Clear Options &amp; Start Over</button>
           </div>
         </div>
 
@@ -1000,7 +1073,7 @@
       </div>
 
       <div class="preview-btn-group">
-        <button type="button" id="copy-btn-preview" class="btn btn-secondary" style="display: flex; gap: 6px; justify-content: center; width: 100%;" onclick="copyPrompt()">
+        <button type="button" id="copy-btn-preview" class="btn btn-primary" style="display: flex; gap: 6px; justify-content: center; width: 100%;" onclick="copyPrompt()">
           <svg aria-hidden="true" style="width: 18px; height: 18px; fill: currentColor;" viewBox="0 0 24 24">
             <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
           </svg>
@@ -1010,7 +1083,7 @@
           <svg aria-hidden="true" style="width: 18px; height: 18px; fill: currentColor;" viewBox="0 0 24 24">
             <path d="M19 12v7H5v-7H3v7c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2zm-6 .67l2.59-2.58L17 11.5l-5 5-5-5 1.41-1.41L11 12.67V3h2v9.67z"/>
           </svg>
-          <span>Save File</span>
+          <span>Save Text File</span>
         </button>
       </div>
     </section>
@@ -1032,7 +1105,7 @@
        ========================================== -->
   <script>
     // State representation
-    let appState = {
+    const defaultState = {
       currentStep: 1,
       topic: 'ai_research',
       customTopic: '',
@@ -1049,6 +1122,9 @@
       prefTroubleshoot: true,
       prefAnalogies: true
     };
+
+    let appState = { ...defaultState };
+    let editingChoice = false;
 
     // Mapping keys to human readable descriptions for the compiled prompt
     const topicDescriptions = {
@@ -1215,7 +1291,7 @@
         container.classList.remove('show');
         input.removeAttribute('required');
       }
-      updatePrompt();
+      if (shouldFocus) updatePrompt();
     }
 
     // Move to step (1-5)
@@ -1237,11 +1313,11 @@
         // Update Progress bar indicators
         const progressFill = document.getElementById('progress-bar');
         const progressStepText = document.getElementById('progress-step-text');
-        const progressPercentageText = document.getElementById('progress-percentage-text');
         
         const percentage = stepNumber * 20;
         progressFill.style.width = `${percentage}%`;
         progressFill.setAttribute('aria-valuenow', stepNumber);
+        progressFill.setAttribute('aria-valuetext', `Step ${stepNumber} of 5`);
         
         const stepTitles = [
           "Select Topic",
@@ -1252,7 +1328,15 @@
         ];
         
         progressStepText.textContent = `Step ${stepNumber} of 5: ${stepTitles[stepNumber - 1]}`;
-        progressPercentageText.textContent = `${percentage}% Complete`;
+        const nextButton = currentPanel.querySelector('.btn-primary');
+        if (nextButton) {
+          nextButton.dataset.nextLabel ??= nextButton.textContent;
+          nextButton.textContent = editingChoice ? 'Return to review' : nextButton.dataset.nextLabel;
+        }
+        if (stepNumber === 2) {
+          document.getElementById('step-2-topic').textContent = selectedTopicLabel();
+        }
+        if (stepNumber === 5) updateReview();
 
         // Shift keyboard/accessibility focus to step title for screen readers
         const titleEl = document.getElementById(`step-title-${stepNumber}`);
@@ -1286,15 +1370,25 @@
       }
       
       if (currentStep === 3) {
-        const goalVal = document.getElementById('project-goal').value.trim();
-        if (goalVal === '') {
-          showValidationError("Please outline a specific learning project or outcome to make the instruction goal-oriented.");
-          document.getElementById('project-goal').focus();
+        const goal = document.getElementById('project-goal');
+        if (!goal.value.trim()) {
+          const error = document.getElementById('project-goal-error');
+          error.hidden = false;
+          goal.setAttribute('aria-invalid', 'true');
+          goal.setAttribute('aria-describedby', 'project-goal-error project-goal-help');
+          goal.focus();
           return false;
         }
       }
 
       return true;
+    }
+
+    function clearGoalError() {
+      const goal = document.getElementById('project-goal');
+      document.getElementById('project-goal-error').hidden = true;
+      goal.removeAttribute('aria-invalid');
+      goal.setAttribute('aria-describedby', 'project-goal-help');
     }
 
     function showValidationError(message) {
@@ -1312,13 +1406,39 @@
     // Navigation triggers
     function nextStep(targetStep) {
       syncFormToState();
-      if (validateStep(targetStep - 1)) {
-        showStep(targetStep);
+      if (validateStep(appState.currentStep)) {
+        const next = editingChoice ? 5 : targetStep;
+        editingChoice = false;
+        showStep(next);
       }
+    }
+
+    function editChoice(stepNumber) {
+      editingChoice = true;
+      showStep(stepNumber);
+    }
+
+    function selectedOptionLabel(name) {
+      return document.querySelector(`input[name="${name}"]:checked`)
+        ?.closest('label')?.querySelector('.option-title')?.textContent.trim();
+    }
+
+    function selectedTopicLabel() {
+      return (appState.topic === 'other' ? appState.customTopic.trim() : selectedOptionLabel('topic')) || 'Not entered';
+    }
+
+    function updateReview() {
+      document.getElementById('review-topic').textContent = selectedTopicLabel();
+      document.getElementById('review-device').textContent =
+        document.getElementById('primary-device').selectedOptions[0]?.textContent.trim() || 'Not selected';
+      document.getElementById('review-goal').textContent = appState.projectGoal.trim() || 'Not entered';
+      document.getElementById('review-output').textContent = selectedOptionLabel('output_format') || 'Not selected';
     }
 
     // Back trigger
     function prevStep(targetStep) {
+      editingChoice = false;
+      clearGoalError();
       syncFormToState();
       // Reset validation error if any
       document.getElementById('validation-error').style.display = 'none';
@@ -1401,24 +1521,9 @@ Do not dump all modules at once. Give me the high-level outline of the plan firs
       // Use Clipboard API
       navigator.clipboard.writeText(promptArea.value).then(() => {
         // Successful copy UI adjustments
-        const mainCopyBtn = document.getElementById('copy-btn-main');
         const previewCopyBtn = document.getElementById('copy-btn-preview');
         const ariaAnnounce = document.getElementById('aria-announce');
         
-        // Update main button text if visible (Step 5)
-        if (mainCopyBtn) {
-          const originalMainText = mainCopyBtn.textContent;
-          mainCopyBtn.textContent = 'Prompt Copied! ✓';
-          mainCopyBtn.style.backgroundColor = 'var(--green-accent)';
-          mainCopyBtn.style.borderColor = 'var(--green-accent)';
-          
-          setTimeout(() => {
-            mainCopyBtn.textContent = originalMainText;
-            mainCopyBtn.style.backgroundColor = 'var(--teal-accent)';
-            mainCopyBtn.style.borderColor = 'var(--teal-accent)';
-          }, 3000);
-        }
-
         // Update side preview copy button
         const previewSpan = previewCopyBtn.querySelector('span');
         const originalPreviewText = previewSpan.textContent;
@@ -1429,9 +1534,9 @@ Do not dump all modules at once. Give me the high-level outline of the plan firs
 
         setTimeout(() => {
           previewSpan.textContent = originalPreviewText;
-          previewCopyBtn.style.backgroundColor = 'var(--bg-surface)';
-          previewCopyBtn.style.color = 'var(--teal-accent)';
-          previewCopyBtn.style.borderColor = 'var(--teal-accent)';
+          previewCopyBtn.style.backgroundColor = '';
+          previewCopyBtn.style.color = '';
+          previewCopyBtn.style.borderColor = '';
         }, 3000);
 
         // Screen reader announcement
@@ -1465,25 +1570,9 @@ Do not dump all modules at once. Give me the high-level outline of the plan firs
         document.body.removeChild(link);
         
         // Success feedback
-        const mainExportBtn = document.getElementById('export-btn-main');
         const previewExportBtn = document.getElementById('export-btn-preview');
         const ariaAnnounce = document.getElementById('aria-announce');
         
-        if (mainExportBtn) {
-          const originalMainText = mainExportBtn.textContent;
-          mainExportBtn.textContent = 'Saved! ✓';
-          mainExportBtn.style.backgroundColor = 'var(--green-accent)';
-          mainExportBtn.style.borderColor = 'var(--green-accent)';
-          mainExportBtn.style.color = '#ffffff';
-          
-          setTimeout(() => {
-            mainExportBtn.textContent = originalMainText;
-            mainExportBtn.style.backgroundColor = 'var(--bg-surface)';
-            mainExportBtn.style.borderColor = 'var(--teal-accent)';
-            mainExportBtn.style.color = 'var(--teal-accent)';
-          }, 3000);
-        }
-
         const previewSpan = previewExportBtn.querySelector('span');
         const originalPreviewText = previewSpan.textContent;
         previewSpan.textContent = 'Saved! ✓';
@@ -1510,23 +1599,9 @@ Do not dump all modules at once. Give me the high-level outline of the plan firs
       if (confirm("Are you sure you want to clear your selections and start the prompt builder over? This will remove all saved inputs.")) {
         localStorage.removeItem('tech_plan_builder_state');
         
-        // Reset state object
-        appState = {
-          currentStep: 1,
-          topic: 'ai_research',
-          customTopic: '',
-          device: 'mac',
-          familiarity: 'novice',
-          priorExperience: '',
-          projectGoal: '',
-          timeCommitment: 'light',
-          planDuration: 'self_paced',
-          aiPersona: 'mentor',
-          lessonFormat: 'syllabus',
-          prefJargon: true,
-          prefTroubleshoot: true,
-          prefAnalogies: true
-        };
+        appState = { ...defaultState };
+        editingChoice = false;
+        clearGoalError();
         
         syncStateToForm();
         updatePrompt();
@@ -1541,7 +1616,11 @@ Do not dump all modules at once. Give me the high-level outline of the plan firs
     window.addEventListener('DOMContentLoaded', () => {
       initApp();
       
-      // Auto-save form changes when elements blur or change
+      document.getElementById('project-goal').addEventListener('input', event => {
+        if (event.target.value.trim()) clearGoalError();
+      });
+
+      // Auto-save form changes when elements change
       document.querySelectorAll('input, select, textarea').forEach(el => {
         el.addEventListener('change', updatePrompt);
         el.addEventListener('input', updatePrompt);
