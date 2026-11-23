@@ -727,7 +727,7 @@
              ========================================== -->
         <div id="step-panel-2" class="step-panel" aria-labelledby="step-title-2">
           <h2 id="step-title-2" class="card-header-underlined" tabindex="-1">Step 2: Experience &amp; Device Context</h2>
-          <p class="selected-topic"><strong>Selected topic:</strong> <span id="step-2-topic"></span></p>
+          <p class="selected-topic"><strong>Selected topic:</strong> <span data-selected-topic></span></p>
           
           <div class="field-group">
             <label for="primary-device" class="field-label">Which computer or device will you use for your hands-on practice?</label>
@@ -800,6 +800,7 @@
              ========================================== -->
         <div id="step-panel-3" class="step-panel" aria-labelledby="step-title-3">
           <h2 id="step-title-3" class="card-header-underlined" tabindex="-1">Step 3: Define Goals &amp; Time Commitment</h2>
+          <p class="selected-topic"><strong>Selected topic:</strong> <span data-selected-topic></span></p>
           
           <div class="field-group">
             <label for="project-goal" class="field-label">What project or outcome do you want to work toward? (Required)</label>
@@ -863,6 +864,7 @@
              ========================================== -->
         <div id="step-panel-4" class="step-panel" aria-labelledby="step-title-4">
           <h2 id="step-title-4" class="card-header-underlined" tabindex="-1">Step 4: Pedagogy &amp; Coach Style</h2>
+          <p class="selected-topic"><strong>Selected topic:</strong> <span data-selected-topic></span></p>
           
           <fieldset>
             <legend>What persona should the AI adopt to coach you?</legend>
@@ -1333,9 +1335,8 @@
           nextButton.dataset.nextLabel ??= nextButton.textContent;
           nextButton.textContent = editingChoice ? 'Return to review' : nextButton.dataset.nextLabel;
         }
-        if (stepNumber === 2) {
-          document.getElementById('step-2-topic').textContent = selectedTopicLabel();
-        }
+        const topicReminder = currentPanel.querySelector('[data-selected-topic]');
+        if (topicReminder) topicReminder.textContent = selectedTopicLabel();
         if (stepNumber === 5) updateReview();
 
         // Shift keyboard/accessibility focus to step title for screen readers
