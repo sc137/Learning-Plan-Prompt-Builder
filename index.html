@@ -1503,12 +1503,14 @@ Here is my learning profile, environment, and educational targets:
    - Plan Output Delivery Style: ${outputFormatLabel}
    - Special Instructions:${instructionalPreferencesText}
 
-Please begin by adopting my selected Persona. Construct the structured learning plan matching my timeline. Deliver the output in my selected Plan Output Delivery Style (for example, if I chose Microsoft Word, format the plan using Markdown with hashes and clean paragraph breaks so I can drop it directly into Word; if I chose Excel, output it as a structured table with clear rows and columns; if I chose Interactive Web Page, output the complete, copyable HTML code block containing checkboxes). For each milestone or module, provide:
-- **Conceptual Grounding:** Explain the mechanism in plain, clear language.
-- **Hands-on Practice Activity:** Specific, actionable operations to perform on my ${deviceLabel} device.
-- **Error-Recovery Guide:** Clear indications of what could go wrong and how to fix it.
+Use my chosen instructor persona, schedule, and plan format. Teach the material as well as planning it.
 
-Do not dump all modules at once. Give me the high-level outline of the plan first in your chosen output style, then ask if I am ready to begin the first lesson, and wait for my response.`;
+**In your first reply:**
+1. Give me a short roadmap. For each module, describe what I’ll be able to do, one hands-on task on my ${deviceLabel} device, and one or two resources that teach that skill. Give the resource title, publisher, link if you can verify it, and the section to start with. Explain what each resource will help me learn. Prefer free, accessible, current material from official documentation, libraries, universities, or other reputable educators. Match resources to my device and software version when known. If you can’t verify a link, give the source name and a specific search phrase instead of inventing a URL.
+2. Put those resources in the plan itself, including when the plan is a table or an HTML checklist. For Word, use clean headings and paragraphs. For Excel or Sheets, include a Resources column. For HTML, provide a complete single-file checklist with readable resource titles and clickable links for verified URLs.
+3. After the roadmap, give me a short **Try this now** activity in the chat. Explain one key concept in plain language, show a worked example tied to my project, and give me a small practice task with steps and a way to check my result. Make it possible to do the task without opening an external resource. Then ask if I’m ready for the first full lesson and wait.
+
+**When I’m ready for a lesson:** Teach one module at a time. Explain the concept, walk through an example, and give me a hands-on exercise with device-specific steps, an expected result, and help recovering from common mistakes. Point me to the most relevant resource for extra practice. Ask a quick question to check my understanding and wait for my response before moving on.`;
 
       document.getElementById('generated-prompt').value = compiledPrompt;
     }
